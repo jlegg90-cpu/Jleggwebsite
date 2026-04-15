@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeremy Legg | Sales Enablement & Customer Success</title>
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',
+                            blue: '#2563eb',
+                            orange: '#f97316',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Timeline Styles */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+            }
+        }
+        
+        /* Fade In Animation classes used by JS */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Custom Scrollbar for Code Blocks */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-navy text-white rounded-lg flex items-center justify-center font-bold text-xl">
+                        JL
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-brand-navy hidden sm:block">Jeremy Legg</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#philosophy" class="text-sm font-semibold text-slate-600 hover:text-brand-orange transition-colors">Philosophy</a>
+                    <a href="#timeline" class="text-sm font-semibold text-slate-600 hover:text-brand-orange transition-colors">Experience</a>
+                    <a href="#portfolio" class="text-sm font-semibold text-slate-600 hover:text-brand-orange transition-colors">Tech & AI</a>
+                    <a href="#media" class="text-sm font-semibold text-slate-600 hover:text-brand-orange transition-colors">Media</a>
+                    <a href="#contact" class="bg-brand-orange text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-md hover:bg-orange-600 transition-all transform hover:-translate-y-0.5">Let's Talk</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-600 hover:text-brand-orange focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="fade-in-section">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-sm font-bold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                    Available for New Opportunities
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-extrabold text-brand-navy leading-tight mb-6 tracking-tight">
+                    Bridging the gap between <span class="text-black">Sales Strategy</span>, Technical Enablement, & Customer Success.
+                </h1>
+                <p class="text-xl text-slate-600 mb-8 leading-relaxed max-w-lg">
+                    I build the systems, curriculums, and relationships that help sales teams win. High energy, radically adaptable, and obsessed with finding the most efficient path to ROI.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#timeline" class="bg-brand-navy text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-800 transition-all flex items-center gap-2">
+                        View My Work <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/leggjeremy" target="_blank" class="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-bold shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="ph-fill ph-linkedin-logo text-blue-600 text-xl"></i> Connect
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center lg:justify-end fade-in-section">
+                <!-- Decorative background blob -->
+                <div class="absolute w-72 h-72 bg-brand-orange/20 rounded-full blur-3xl -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                <!-- Profile Image -->
+                <img src="jeremy_headshot.png" alt="Jeremy Legg" class="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl border-4 border-white z-10 relative" onerror="this.src='https://ui-avatars.com/api/?name=Jeremy+Legg&size=512&background=f97316&color=fff'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Trust Bar -->
+    <div class="bg-white border-y border-slate-200 py-10 px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Organizations I've made better off</p>
+            <div class="flex flex-wrap justify-center items-center gap-10 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                <img src="Dare-Foods-Logo-2x.png" alt="Dare Foods" class="h-10 md:h-12 w-auto object-contain">
+                <img src="SC_Johnson_2018.png" alt="SC Johnson" class="h-8 md:h-10 w-auto object-contain">
+                <img src="Conestoga_College_logo.png" alt="Conestoga College" class="h-16 md:h-20 w-auto object-contain pt-2">
+                <h3 class="text-2xl font-extrabold text-slate-800 tracking-tight">FreeGTM</h3>
+                <img src="TD_Bank,_N.A.-Logo.wine.png" alt="TD Bank" class="h-10 md:h-14 w-auto object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 bg-brand-navy text-white px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in-section">
+            <i class="ph-fill ph-quotes text-5xl text-brand-orange mb-6 opacity-50"></i>
+            <h2 class="text-3xl lg:text-5xl font-bold mb-8 leading-tight">
+                "If I have made the people, organizations, and environments I come in contact with better off by virtue of me being there, then I am successful."
+            </h2>
+            <p class="text-lg lg:text-xl text-slate-300 leading-relaxed">
+                I’ve spent my career moving between corporate sales, college classrooms, and entrepreneurial pursuits. My philosophy is simple: if I’ve made your organization better off by being there, then I am successful. Period.
+            </p>
+        </div>
+    </section>
+
+    <!-- Career Timeline Section -->
+    <section id="timeline" class="py-24 px-4 bg-slate-50 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl font-extrabold text-brand-navy mb-4">Career Progression</h2>
+                <p class="text-xl text-slate-600">The journey from front-line sales to architectural enablement.</p>
+            </div>
+
+            <div class="relative timeline-container max-w-5xl mx-auto">
+                
+                <!-- Node 1: Corporate Foundation -->
+                <div class="relative flex items-center justify-between md:odd:flex-row-reverse group fade-in-section mb-12">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[24px] md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-brand-orange border-4 border-white shadow z-10 group-hover:scale-125 transition-transform">
+                        <i class="ph ph-buildings text-white text-sm"></i>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <span class="text-sm font-bold text-brand-orange uppercase tracking-wider mb-2 block">Phase 1</span>
+                            <h3 class="text-2xl font-bold text-brand-navy mb-3">The Corporate Foundation</h3>
+                            <p class="text-slate-600 leading-relaxed">I started as a top-ranked cold-caller at TD Bank and worked my way up to advising national accounts for SC Johnson and Dare Foods. As a category advisor for giants like Walmart and Loblaws, I used analytic software and sales techniques to help our team drive <strong class="text-brand-navy">20% top-line growth</strong> in mature categories like cookies and crackers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 2: Enablement -->
+                <div class="relative flex items-center justify-between md:odd:flex-row-reverse group fade-in-section mb-12">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[24px] md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-brand-navy border-4 border-white shadow z-10 group-hover:scale-125 transition-transform">
+                        <i class="ph ph-chalkboard-teacher text-white text-sm"></i>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <span class="text-sm font-bold text-brand-blue uppercase tracking-wider mb-2 block">Phase 2</span>
+                            <h3 class="text-2xl font-bold text-brand-navy mb-3">Sales Enablement for New Reps</h3>
+                            <p class="text-slate-600 leading-relaxed">I moved into Sales Enablement as a sales faculty at Conestoga College. I managed a faculty team to build the Business Development and Sales curriculum from scratch, recruited teaching faculty, and helped 100s of students get kicked off in their careers—placing them in AE and BDR positions at OpenText, Magnet Forensics, Digital Water Solutions, DHL Logistics, and TD Bank.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 3: The Pivot -->
+                <div class="relative flex items-center justify-between md:odd:flex-row-reverse group fade-in-section mb-12">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[24px] md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-brand-orange border-4 border-white shadow z-10 group-hover:scale-125 transition-transform">
+                        <i class="ph ph-rocket-launch text-white text-sm"></i>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow border-l-4 border-l-brand-orange">
+                            <span class="text-sm font-bold text-brand-orange uppercase tracking-wider mb-2 block">Phase 3</span>
+                            <h3 class="text-2xl font-bold text-brand-navy mb-3">Recent Career Experiment</h3>
+                            <p class="text-slate-600 leading-relaxed mb-4">When student enrollment was cut by well over 70% due to financial challenges at Conestoga, I moved on to try a career experiment as a mortgage broker. I built a <strong class="text-brand-navy">$2.5M funded pipeline in just 3 months</strong> by accumulating 24 5-star Google reviews and booking countless meetings via video DMs.</p>
+                            <p class="text-slate-600 leading-relaxed">I have been using AI for EVERYTHING—building a custom Zoho platform, and writing Python and Google App scripts to automate workflows most people do by hand. Global News even picked up my social feed and featured me.</p>
+                            <div class="mt-4 bg-orange-50 text-orange-800 p-3 rounded-lg text-sm font-semibold">
+                                Ultimately, the instability of 100% commission brokering was not a fit for me and my family of 5.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 4: The Future -->
+                <div class="relative flex items-center justify-between md:odd:flex-row-reverse group fade-in-section">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="absolute left-[24px] md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-green-500 border-4 border-white shadow z-10 animate-bounce">
+                        <i class="ph ph-handshake text-white text-lg"></i>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="bg-brand-navy p-6 md:p-8 rounded-2xl shadow-xl border border-slate-700 text-white transform hover:-translate-y-1 transition-transform">
+                            <h3 class="text-2xl font-bold mb-3">Why work with me?</h3>
+                            <p class="text-slate-300 leading-relaxed">I’m looking for a role where I can bridge the gap between account strategy, sales acumen, and analytical ability. I don't sugar-coat details, I value honest feedback, and <strong class="text-white">I am relentlessly focused on finding the most efficient path to ROI.</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical & Automation Portfolio -->
+    <section id="portfolio" class="py-24 px-4 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="bg-blue-100 text-blue-700 font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wide mb-4 inline-block">The "Get Stuff Done" Toolkit</span>
+                <h2 class="text-4xl font-extrabold text-brand-navy mb-4">Technical & Automation Portfolio</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">I don't just use tools; I build systems to automate the heavy lifting. Here is a sample of how I use AI and code to scale enablement.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg transition-all fade-in-section group">
+                    <div class="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="ph ph-robot text-3xl text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-3">Automated Social Workflows</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">Used Google Apps Script and Gemini AI to create a fully automated content engine. Reduced daily social media management to under 20 minutes while consistently booking partnership meetings.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">Google Apps Script</span>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">AI</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg transition-all fade-in-section group delay-100">
+                    <div class="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="ph ph-database text-3xl text-brand-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-3">Custom CRM Architecture</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">Built and administered a completely custom Zoho CRM platform from scratch for personal mortgage brokering. Integrated automated follow-ups, dynamic web front-ends, and lead pipelines.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">Zoho CRM</span>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">Systems Design</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg transition-all fade-in-section group delay-200">
+                    <div class="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="ph ph-file-code text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-3">Python Data Extractors</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">Wrote local Python utilities (like an Outlook PST Identity Ripper and automated FFmpeg media splitters) to instantly process large datasets and files that take humans hours to do manually.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">Python</span>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-200 text-slate-700 rounded">Automation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demos & Code Showcase -->
+            <div class="mt-24 fade-in-section">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-brand-navy mb-4">Inside the Toolkit: Demos & Code</h3>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Take a look under the hood. Here are the actual automated workflows and Python scripts I use to save hours of manual work every week.</p>
+                </div>
+
+                <!-- Video Demos -->
+                <div class="mb-16">
+                    <h4 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2"><i class="ph-fill ph-video-camera text-brand-orange"></i> Workflow Automations in Action</h4>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-lg">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-700 flex items-center gap-2">
+                                <span class="text-xs text-slate-400 font-mono">Automating Social Media with Google Apps Script</span>
+                            </div>
+                            <video controls class="w-full aspect-video object-cover bg-black" preload="metadata">
+                                <source src="Automating Social Media with Google Apps Script.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-lg">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-700 flex items-center gap-2">
+                                <span class="text-xs text-slate-400 font-mono">Efficient Social Media Workflow for Busy Entrepreneurs</span>
+                            </div>
+                            <video controls class="w-full aspect-video object-cover bg-black" preload="metadata">
+                                <source src="Efficient Social Media Workflow for Busy Entrepreneurs 🚀.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Python Scripts -->
+                <div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2"><i class="ph-fill ph-code text-brand-blue"></i> Raw Python Utilities</h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        
+                        <!-- Script 1 -->
+                        <div class="bg-brand-navy rounded-xl border border-slate-800 shadow-lg flex flex-col h-96 transition-transform hover:-translate-y-1">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-300 font-mono">Outlook ripper.py</span>
+                                <span class="text-[10px] font-bold text-green-400 uppercase tracking-wider bg-green-400/10 px-2 py-0.5 rounded">Python</span>
+                            </div>
+                            <div class="p-4 overflow-y-auto flex-grow custom-scrollbar">
+<pre class="text-xs text-slate-300 font-mono leading-relaxed whitespace-pre"><code>import win32com.client
+import csv
+import os
+import tkinter as tk
+from tkinter import filedialog
+
+def get_pst_file():
+    print("[*] Opening file selector...")
+    root = tk.Tk()
+    root.withdraw() # Hide the main tkinter window
+    file_path = filedialog.askopenfilename(
+        title="Select your Outlook Archive (.pst)",
+        filetypes=[("Outlook Data Files", "*.pst"), ("All Files", "*.*")]
+    )
+    return file_path
+
+def get_identities_from_pst():
+    pst_path = get_pst_file()
+    
+    if not pst_path:
+        print("[!] No file selected. Exiting.")
+        return
+
+    output_file = os.path.join(os.path.dirname(pst_path), "extracted_identities.csv")
+
+    # Connect to Outlook
+    print("[*] Connecting to Outlook...")
+    outlook = win32com.client.Dispatch("Outlook.Application").GetNamespace("MAPI")
+    
+    try:
+        outlook.AddStore(pst_path)
+        print(f"[*] Mounted: {pst_path}")
+    except Exception as e:
+        print(f"[!] Failed to mount PST. Is it already open in Outlook? Error: {e}")
+        return
+
+    # Find the store object
+    pst_store = None
+    for store in outlook.Stores:
+        if store.FilePath and os.path.normpath(store.FilePath) == os.path.normpath(pst_path):
+            pst_store = store
+            break
+    
+    if not pst_store:
+        print("[!] Could not locate the mounted PST store object.")
+        return
+
+    root_folder = pst_store.GetRootFolder()
+    identities = set()
+
+    print("[*] Crawling folders... this may take a moment.")
+    
+    def clean_name(name_str):
+        # Helper to split "John Doe" into "John", "Doe"
+        if not name_str: return "", ""
+        if " " in name_str:
+            parts = name_str.split(" ")
+            return parts[0], " ".join(parts[1:])
+        return name_str, ""
+
+    def process_folder(folder):
+        print(f"    Scanning: {folder.Name}")
+        try:
+            for item in folder.Items:
+                try:
+                    # --- 1. CONTACTS (Class 40) ---
+                    if item.Class == 40: 
+                        fname = getattr(item, "FirstName", "") or ""
+                        lname = getattr(item, "LastName", "") or ""
+                        email = getattr(item, "Email1Address", "") or ""
+                        if email and "@" in email:
+                            identities.add((fname, lname, email, "Contact Card"))
+
+                    # --- 2. EMAILS (Class 43) ---
+                    elif item.Class == 43:
+                        # A. The Sender
+                        s_name = getattr(item, "SenderName", "") or ""
+                        s_email = getattr(item, "SenderEmailAddress", "") or ""
+                        
+                        if s_email and "@" in s_email:
+                            fn, ln = clean_name(s_name)
+                            identities.add((fn, ln, s_email, "Email Sender"))
+
+                        # B. The Recipients (To/CC/BCC)
+                        for recip in item.Recipients:
+                            try:
+                                r_email = recip.Address
+                                r_name = recip.Name
+                                
+                                # Filter out internal Exchange strings
+                                if r_email and "@" in r_email:
+                                    fn, ln = clean_name(r_name)
+                                    identities.add((fn, ln, r_email, "Email Recipient"))
+                            except:
+                                continue
+
+                except Exception:
+                    continue 
+
+            for subfolder in folder.Folders:
+                process_folder(subfolder)
+                
+        except Exception as e:
+            print(f"[!] skipped folder {folder.Name}: {e}")
+
+    # Start the crawl
+    process_folder(root_folder)
+
+    # Detach PST
+    try:
+        outlook.RemoveStore(root_folder)
+        print("[*] PST detached.")
+    except:
+        print("[!] Note: You may need to close the PST manually in Outlook sidebar.")
+
+    # Write CSV
+    print(f"[*] Writing {len(identities)} unique people to {output_file}...")
+    try:
+        with open(output_file, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(["First Name", "Last Name", "Email", "Source"])
+            writer.writerows(identities)
+        print(f"[*] SUCCESS! File saved at: {output_file}")
+    except Exception as e:
+        print(f"[!] Could not write file: {e}")
+
+if __name__ == "__main__":
+    get_identities_from_pst()</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Script 2 -->
+                        <div class="bg-brand-navy rounded-xl border border-slate-800 shadow-lg flex flex-col h-96 transition-transform hover:-translate-y-1">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-300 font-mono">Fast_split_v2.py</span>
+                                <span class="text-[10px] font-bold text-green-400 uppercase tracking-wider bg-green-400/10 px-2 py-0.5 rounded">Python</span>
+                            </div>
+                            <div class="p-4 overflow-y-auto flex-grow custom-scrollbar">
+<pre class="text-xs text-slate-300 font-mono leading-relaxed whitespace-pre"><code>import os
+import subprocess
+
+# --- CONFIGURATION ---
+FFMPEG_PATH = r"C:\yt-dlp\ffmpeg.exe"
+TARGET_FOLDER = r"C:\yt-dlp"
+
+# 55 Minutes * 60 Seconds = 3300 seconds
+SEGMENT_TIME = 3300 
+# ---------------------
+
+def batch_split_smart_segmenter():
+    print("--- YOTO SMART SEGMENTER (NO GAPS) ---")
+    
+    # Find all MP3s
+    files = [f for f in os.listdir(TARGET_FOLDER) if f.lower().endswith('.mp3')]
+    
+    # Filter out files that already look like parts (Part001, Part002, etc.)
+    source_files = [f for f in files if "Part" not in f]
+
+    if not source_files:
+        print(f"No source MP3 files found in {TARGET_FOLDER}!")
+        return
+
+    for filename in source_files:
+        file_path = os.path.join(TARGET_FOLDER, filename)
+        base_name = os.path.splitext(filename)[0]
+        
+        # Define the output pattern (e.g., Fablehaven_Part001.mp3)
+        # %03d tells FFmpeg to number them 001, 002, 003...
+        output_pattern = os.path.join(TARGET_FOLDER, f"{base_name}_Part%03d.mp3")
+
+        print(f"Processing: {filename}")
+        print(" -> Using FFmpeg Smart Segmenter...")
+        print(" -> This guarantees NO MISSING AUDIO between parts.")
+        print(" -> Re-encoding to 96k for Yoto compatibility.")
+        print(" -> Please wait (approx 10-15 mins)...")
+
+        # THE MAGIC COMMAND
+        # -f segment: Activates the automatic splitter
+        # -segment_time 3300: Split every 55 mins
+        # -reset_timestamps 1: Ensures every file starts at 0:00 (Crucial for Yoto)
+        # -segment_start_number 1: Starts numbering at Part001 instead of Part000
+        cmd = [
+            FFMPEG_PATH,
+            "-i", file_path,          # Input
+            "-f", "segment",          # Use Smart Segmenter
+            "-segment_time", str(SEGMENT_TIME), # 55 mins
+            "-c:a", "libmp3lame",     # Re-encode (Fix Yoto 95% bug)
+            "-b:a", "96k",            # Constant Bitrate
+            "-reset_timestamps", "1", # Reset clocks
+            "-segment_start_number", "1", # Start at Part 1
+            output_pattern            # Output filename pattern
+        ]
+
+        # Run it
+        try:
+            subprocess.run(cmd, check=True)
+            print(f" -> Done! Files created: {base_name}_Part001.mp3, etc.")
+        except subprocess.CalledProcessError as e:
+            print(f"ERROR processing {filename}: {e}")
+
+if __name__ == "__main__":
+    batch_split_smart_segmenter()
+    print("\nAll done! These files will have no gaps.")</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Script 3 -->
+                        <div class="bg-brand-navy rounded-xl border border-slate-800 shadow-lg flex flex-col h-96 transition-transform hover:-translate-y-1">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-300 font-mono">Convert_HEIC.py</span>
+                                <span class="text-[10px] font-bold text-green-400 uppercase tracking-wider bg-green-400/10 px-2 py-0.5 rounded">Python</span>
+                            </div>
+                            <div class="p-4 overflow-y-auto flex-grow custom-scrollbar">
+<pre class="text-xs text-slate-300 font-mono leading-relaxed whitespace-pre"><code>import os
+from PIL import Image
+from pillow_heif import register_heif_opener
+
+# 1. Register the HEIC opener so Pillow can handle these files
+register_heif_opener()
+
+def convert_heic_to_jpg():
+    # 2. Ask the user for the folder location
+    print("--- HEIC to JPG Converter ---")
+    folder_path = input("Paste the path to your folder: ").strip().strip('"') # Removes quotes
+
+    if not os.path.exists(folder_path):
+        print(f"Error: The folder '{folder_path}' does not exist.")
+        return
+
+    # 3. Setup counters
+    converted_count = 0
+    errors = 0
+
+    print(f"\nScanning '{folder_path}' for HEIC files...\n")
+
+    # 4. Loop through files in the folder
+    for filename in os.listdir(folder_path):
+        # Check for both .heic and .HEIC (case insensitive)
+        if filename.lower().endswith(".heic"):
+            
+            full_path = os.path.join(folder_path, filename)
+            target_name = os.path.splitext(filename)[0] + ".jpg"
+            target_path = os.path.join(folder_path, target_name)
+
+            # Skip if the JPG already exists to save time
+            if os.path.exists(target_path):
+                print(f"Skipping (JPG exists): {filename}")
+                continue
+
+            try:
+                # Open HEIC and convert to RGB (required for JPG)
+                image = Image.open(full_path)
+                image.convert("RGB").save(target_path, "JPEG", quality=95)
+                
+                print(f"[OK] Converted: {filename} -> {target_name}")
+                converted_count += 1
+                
+            except Exception as e:
+                print(f"[ERROR] Could not convert {filename}: {e}")
+                errors += 1
+
+    # 5. Final Summary
+    print("-" * 30)
+    print(f"Done! Converted: {converted_count} images.")
+    if errors > 0:
+        print(f"Errors encountered: {errors}")
+    input("\nPress Enter to exit...")
+
+if __name__ == "__main__":
+    convert_heic_to_jpg()</code></pre>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- End Demos & Code Showcase -->
+
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="py-24 px-4 bg-brand-navy text-white">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in-section">
+                <i class="ph ph-television-simple text-5xl text-brand-orange mb-6"></i>
+                <h2 class="text-4xl font-extrabold mb-6 leading-tight">Translating Complex Data into Mainstream Advice</h2>
+                <p class="text-xl text-slate-300 mb-6 leading-relaxed">
+                    Great enablement is about making the complex digestible. My social media workflows and data analysis caught the attention of Global News.
+                </p>
+                <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+                    I was featured in a national article breaking down the Bank of Canada's warning signs for mortgage default—proving that I can take high-level economic and structural patterns and translate them into actionable, accessible insights for any audience.
+                </p>
+                <ul class="space-y-4 font-semibold text-slate-200">
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-orange text-xl"></i> Reached a national audience</li>
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-orange text-xl"></i> Built entirely via automated outreach</li>
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-orange text-xl"></i> Proof of clear communication</li>
+                </ul>
+            </div>
+            
+            <div class="fade-in-section relative">
+                <div class="absolute -inset-4 bg-gradient-to-r from-brand-orange to-brand-blue rounded-2xl blur opacity-30"></div>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden relative z-10 shadow-2xl">
+                    <div class="bg-slate-900 px-4 py-3 border-b border-slate-700 flex items-center gap-2">
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <span class="text-xs text-slate-400 ml-4 font-mono">Global News Feature (AI Generated Red Carpet)</span>
+                    </div>
+                    <!-- Video Embed -->
+                    <video controls class="w-full object-cover" poster="jeremy_headshot.png">
+                        <source src="Global News.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-16 px-4 border-t border-slate-800 text-center">
+        <div class="max-w-4xl mx-auto fade-in-section">
+            <h2 class="text-3xl font-bold text-white mb-8">Ready to build something great?</h2>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 mb-12">
+                <a href="mailto:jlegg90@gmail.com" class="bg-brand-orange text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-orange-600 transition-all flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <i class="ph-fill ph-envelope-simple text-xl"></i> jlegg90@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/leggjeremy" target="_blank" class="bg-slate-800 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-slate-700 transition-all flex items-center gap-2 border border-slate-700 w-full sm:w-auto justify-center">
+                    <i class="ph-fill ph-linkedin-logo text-blue-500 text-xl"></i> /in/leggjeremy
+                </a>
+            </div>
+            <p class="text-sm">
+                &copy; <span id="year"></span> Jeremy Legg. Built for efficiency. Designed for ROI.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer Script for Fade-ins -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
